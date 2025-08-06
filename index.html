@@ -1,30 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Personal Universe</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Moods - Your Personal Galaxy</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <h1>My Personal Universe</h1>
-    <p>Create a star for your mood and view your emotional galaxy.</p>
-  </header>
+    <!-- Homepage - Mood Entry -->
+    <div id="homepage" class="view active">
+        <div class="stars-bg"></div>
+        <div class="container">
+            <header class="header">
+                <h1 class="title">
+                    <span class="title-icon">✨</span>
+                    MY PERSONAL UNIVERSE
+                </h1>
+                <p class="subtitle">Transform your thoughts into a beautiful constellation</p>
+            </header>
 
-  <section class="entry-form">
-    <input type="text" id="mood" placeholder="Describe your mood (e.g., Happy, Anxious)" /><br />
-    <textarea id="journal" placeholder="Write your thoughts..."></textarea><br />
-    <button onclick="addStar()">Add Star</button>
-    <button onclick="viewGalaxy()">View Galaxy</button>
-  </section>
+            <main class="main-content">
+                <div class="mood-form-container">
+                    <form id="moodForm" class="mood-form">
+                        <div class="form-group">
+                            <label for="mood" class="form-label">How are you feeling?</label>
+                            <select id="mood" class="form-input mood-select" required>
+                                <option value="">Select your mood...</option>
+                                <option value="joyful">✨ Joyful</option>
+                                <option value="peaceful">🌙 Peaceful</option>
+                                <option value="excited">⚡ Excited</option>
+                                <option value="contemplative">🌊 Contemplative</option>
+                                <option value="grateful">🙏 Grateful</option>
+                                <option value="melancholy">🌧️ Melancholy</option>
+                                <option value="energetic">🔥 Energetic</option>
+                                <option value="nostalgic">🍂 Nostalgic</option>
+                                <option value="hopeful">🌅 Hopeful</option>
+                                <option value="calm">🕊️ Calm</option>
+                            </select>
+                        </div>
 
-  <div class="galaxy-page" id="galaxyPage">
-    <canvas id="galaxyCanvas"></canvas>
-  </div>
+                        <div class="form-group">
+                            <label for="thought" class="form-label">What's on your mind?</label>
+                            <textarea 
+                                id="thought" 
+                                class="form-input form-textarea" 
+                                placeholder="Share your thoughts, dreams, or reflections..."
+                                required
+                                rows="4"
+                            ></textarea>
+                        </div>
 
-  <script src="script.js">
-  </script>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-icon">⭐</span>
+                            Add to Galaxy
+                        </button>
+                    </form>
+                </div>
+
+                <div class="actions">
+                    <button id="viewGalaxyBtn" class="btn btn-secondary">
+                        <span class="btn-icon">🌌</span>
+                        View My Galaxy
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Galaxy View -->
+    <div id="galaxyView" class="view">
+        <div class="galaxy-header">
+            <button id="backHomeBtn" class="btn btn-ghost">
+                <span class="btn-icon">←</span>
+                Back to Earth
+            </button>
+            <h2 class="galaxy-title">Your Personal Constellation</h2>
+            <div class="galaxy-stats">
+                <span id="starCount">0 stars</span>
+            </div>
+        </div>
+
+        <canvas id="galaxyCanvas" class="galaxy-canvas"></canvas>
+
+        <div class="galaxy-controls">
+            <button id="clearGalaxyBtn" class="btn btn-danger">
+                <span class="btn-icon">🗑️</span>
+                Clear Galaxy
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal for Journal Entries -->
+    <div id="journalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalMood" class="modal-title"></h3>
+                <button id="closeModal" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalThought" class="modal-thought"></p>
+                <div class="modal-meta">
+                    <span id="modalDate" class="modal-date"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Animation -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Creating your star...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
