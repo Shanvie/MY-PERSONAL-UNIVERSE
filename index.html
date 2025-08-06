@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Personal Universe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>My Personal Universe</h1>
+    <p>Create a star for your mood and view your emotional galaxy.</p>
+  </header>
+
+  <section class="entry-form">
+    <input type="text" id="mood" placeholder="Describe your mood (e.g., Happy, Anxious)" /><br />
+    <textarea id="journal" placeholder="Write your thoughts..."></textarea><br />
+    <button onclick="addStar()">Add Star</button>
+    <button onclick="viewGalaxy()">View Galaxy</button>
+  </section>
+
+  <div class="galaxy-page" id="galaxyPage">
+    <canvas id="galaxyCanvas"></canvas>
+  </div>
+
+  <script src="script.js">
+  </script>
+</body>
+</html>
